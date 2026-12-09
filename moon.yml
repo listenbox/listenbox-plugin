@@ -16,3 +16,29 @@ tasks:
     outputs: [dist/listenbox-openai.zip]
     options:
       runInCI: false
+  check-live:
+    description: >-
+      After a deploy, compare the live MCP tool names with the ones the Claude
+      listing captured and the ChatGPT review cases name. Directories read
+      everything else from the live server on their own.
+    script: |
+      set -euo pipefail
+      curl -fsS https://mcp.listenbox.app/mcp -X POST \
+        -H 'content-type: application/json' \
+        -H 'accept: application/json, text/event-stream' \
+        -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+      | jq -r --rawfile listed listed-tools.txt --slurpfile plugin plugin.json '
+          [.result.tools[].name] as $live
+          | ($listed | split("\n") | map(select(. != ""))) as $listing
+          | ([$plugin[0].extensions["com.openai"].review.test_cases.positive[].tools_triggered | split(", ")[]] - $live | unique) as $stale
+          | if ($live | sort) != ($listing | sort) then
+              "Tool names differ from the Claude listing: added \($live - $listing), removed \($listing - $live). Edit its tools at https://claude.ai/directory/manage/listenbox?tab=edit (a reviewer approves the edit), then update listed-tools.txt. ChatGPT holds new tools until its automated scan approves them.\n" | halt_error(1)
+            elif ($stale | length) > 0 then
+              "plugin.json ChatGPT review cases name tools the server lacks: \($stale). Fix them, run openai-zip and upload the ZIP to the ChatGPT plugin dashboard.\n" | halt_error(1)
+            else
+              "\($live | length) live MCP tools match the Claude listing and the ChatGPT review cases. Claude, Antigravity and, after its automated scan, ChatGPT pick up description and annotation changes from the live server; nothing else needs publishing."
+            end'
+    inputs: [listed-tools.txt, plugin.json]
+    options:
+      cache: false
+      runInCI: false

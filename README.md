@@ -59,3 +59,12 @@ Install it in Antigravity with:
 ```sh
 agy plugin install https://github.com/listenbox/listenbox-plugin
 ```
+
+## Changing the server's tools
+
+Claude, ChatGPT and Antigravity read tool descriptions and annotations from
+the live server, so a server deploy needs no plugin release. Tool names are
+the exception: the Claude directory listing captured them in
+`listed-tools.txt`, and the ChatGPT review cases in `plugin.json` name some of
+them. The `check-live` Moon task compares both with the live server after
+every deploy and names the listing edit or ZIP upload a rename needs.
