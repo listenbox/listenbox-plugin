@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "listenbox",
+  "displayName": "Listenbox",
+  "version": "1.0.0",
+  "description": "Manage Listenbox audio and video podcasts: create and edit shows, list and reorder episodes, invite collaborators and import RSS feeds.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List my Listenbox podcasts and their latest episodes",
+    "Create a new video podcast in Listenbox called Weekly Demos",
+    "Give me the upload page for a new episode of my podcast"
+  ],
+  "author": {
+    "name": "Listenbox",
+    "url": "https://listenbox.app"
+  },
+  "homepage": "https://listenbox.app/guides/connect-an-mcp-client/",
+  "repository": "https://github.com/listenbox/listenbox-plugin",
+  "license": "MIT",
+  "keywords": ["podcast", "podcast-hosting", "video-podcast", "rss", "episodes"]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "listenbox": {
+      "serverUrl": "https://mcp.listenbox.app/mcp"
+    }
+  }
+}

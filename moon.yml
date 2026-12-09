@@ -1,0 +1,18 @@
+tasks:
+  validate:
+    description: Check the Antigravity manifest the way its plugin loader reads it.
+    command: agy plugin validate .
+    inputs: ["*.json", ".antigravity-plugin/*.json", "assets/*", "README.md"]
+    options:
+      runInCI: false
+  openai-zip:
+    description: Package the Agent Plugins manifest for the ChatGPT plugin directory upload.
+    script: |
+      set -euo pipefail
+      rm -f dist/listenbox-openai.zip
+      mkdir -p dist
+      zip -X -r dist/listenbox-openai.zip plugin.json mcp.json assets README.md LICENSE
+    inputs: [plugin.json, mcp.json, "assets/*", README.md, LICENSE]
+    outputs: [dist/listenbox-openai.zip]
+    options:
+      runInCI: false

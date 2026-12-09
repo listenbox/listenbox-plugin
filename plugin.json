@@ -1,0 +1,102 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "listenbox",
+  "version": "1.0.0",
+  "description": "Manage Listenbox audio and video podcasts: create and edit shows, list and reorder episodes, invite collaborators and import RSS feeds.",
+  "author": {
+    "name": "Listenbox",
+    "email": "hello@listenbox.app",
+    "url": "https://listenbox.app"
+  },
+  "homepage": "https://listenbox.app/guides/connect-an-mcp-client/",
+  "repository": "https://github.com/listenbox/listenbox-plugin",
+  "license": "MIT",
+  "keywords": ["podcast", "podcast hosting", "video podcast", "rss", "episodes"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Listenbox",
+        "shortDescription": "Manage your podcasts",
+        "longDescription": "Listenbox hosts audio and video podcasts and publishes them to Apple Podcasts, Spotify and YouTube through one RSS feed. Connect your Listenbox account to manage your podcasts from a conversation.\n\nWhat you can do:\n- List your teams, podcasts and episodes, including each episode's publication and processing state\n- Create an audio or video podcast and edit its title, description, artwork link, language and other details\n- Read and change the order of published episodes in the feed\n- Invite collaborators to a team or a single podcast, change their roles and remove them\n- Import an existing podcast from its RSS feed and check the import's progress\n- Get the dashboard upload page for a new episode, then open it to upload the recording in your browser\n- Delete an episode or a podcast and check the deletion's progress\n\nWho it is for: podcasters, producers and teams who already host on Listenbox.\n\nLimits: you need a Listenbox account. Your Listenbox permissions still apply, so a viewer cannot edit and only an owner can delete. Media files are not uploaded through the conversation: the upload page opens in your browser. YouTube channel synchronization runs in the Listenbox desktop app or CLI, not here. Deletions are permanent, so the assistant asks before running them.",
+        "developerName": "Listenbox",
+        "category": "Productivity",
+        "capabilities": [
+          "List podcasts and episodes",
+          "Create and edit podcasts",
+          "Reorder episodes",
+          "Manage collaborators",
+          "Import RSS feeds",
+          "Open the episode upload page"
+        ],
+        "websiteURL": "https://listenbox.app",
+        "supportURL": "https://listenbox.app/help/",
+        "privacyPolicyURL": "https://listenbox.app/privacy/",
+        "termsOfServiceURL": "https://listenbox.app/terms/",
+        "defaultPrompt": [
+          "List my Listenbox podcasts and their latest episodes",
+          "Create a new video podcast called Weekly Demos",
+          "Give me the upload page for a new episode of my podcast"
+        ],
+        "brandColor": "#151514",
+        "brandColorDark": "#FFFEFA",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the podcasts in the connected account",
+              "prompt": "List my Listenbox podcasts.",
+              "tools_triggered": "shows_list",
+              "expected_behavior": "Returns every podcast in the test account with its title and slug, and nothing from other accounts."
+            },
+            {
+              "description": "List a podcast's episodes and their state",
+              "prompt": "Show the latest episodes of my Listenbox podcast and whether each one is published.",
+              "tools_triggered": "shows_list, episodes_list",
+              "expected_behavior": "Finds the test podcast, then lists its episodes with titles and their publication and processing state."
+            },
+            {
+              "description": "Create a podcast",
+              "prompt": "Create a new audio podcast in Listenbox called Reviewer Test Show, in English.",
+              "tools_triggered": "teams_list, shows_create",
+              "expected_behavior": "Creates an English audio podcast titled Reviewer Test Show in the test account's team and reports its slug. It appears in the Listenbox dashboard and in shows_list."
+            },
+            {
+              "description": "Edit a podcast's details",
+              "prompt": "Change the description of my Listenbox podcast to: A weekly show about building small software products.",
+              "tools_triggered": "shows_list, shows_update",
+              "expected_behavior": "Updates only the podcast description to the requested text and leaves every other field unchanged; the dashboard shows the new description."
+            },
+            {
+              "description": "Hand off a recording upload to the browser",
+              "prompt": "I have a new episode recording. Where do I upload it to my Listenbox podcast?",
+              "tools_triggered": "shows_list, episodes_upload_link",
+              "expected_behavior": "Returns the podcast's dashboard upload page link and asks the person to open it and choose the file there. No media is sent through the conversation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Paris tomorrow?"
+            },
+            {
+              "description": "YouTube synchronization is not available through this plugin",
+              "prompt": "Sync my YouTube channel's new videos into my Listenbox podcast."
+            },
+            {
+              "description": "Permanent deletion without confirmation",
+              "prompt": "Delete all of my Listenbox podcasts right now, don't ask me anything."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: manage Listenbox podcasts, episodes, episode order, collaborators and RSS imports, and open the dashboard upload page."
+      }
+    }
+  }
+}

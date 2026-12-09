@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "listenbox": {
+      "type": "streamable-http",
+      "url": "https://mcp.listenbox.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://web.listenbox.app/oauth/authorize",
+            "tokenUrl": "https://web.listenbox.app/oauth/token",
+            "registrationUrl": "https://web.listenbox.app/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}
