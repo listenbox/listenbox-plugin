@@ -4,6 +4,7 @@ episodes_deletion_status
 episodes_list
 episodes_order_get
 episodes_order_set
+episodes_update
 episodes_upload_link
 imports_rss_start
 imports_rss_status
@@ -13,6 +14,7 @@ show_members_invite
 show_members_list
 show_members_remove
 show_members_set_role
+shows_analytics
 shows_create
 shows_delete
 shows_deletion_status
