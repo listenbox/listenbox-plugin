@@ -19,7 +19,9 @@ To disconnect, open
 
 - List your teams, podcasts and episodes, with each episode's publication and
   processing state
-- Create an audio or video podcast and edit its details
+- Create an audio or video podcast and edit its details, including the artist,
+  website, explicit-content declaration and Apple Podcasts categories that
+  podcast apps show
 - Read and change the order of published episodes
 - Invite collaborators to a team or a podcast, change their roles and remove
   them
