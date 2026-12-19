@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "listenbox",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Manage Listenbox audio and video podcasts: create and edit shows, list and reorder episodes, invite collaborators and import RSS feeds.",
   "author": {
     "name": "Listenbox",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Listenbox",
         "shortDescription": "Manage your podcasts",
-        "longDescription": "Listenbox is audio and video podcast hosting: every show gets an RSS feed for podcast apps and a website with public episode pages. Connect your Listenbox account to manage your podcasts from a conversation.\n\nWhat you can do:\n- List your teams, podcasts and episodes, including each episode's publication and processing state\n- Create an audio or video podcast and edit its title, artist, description, website, language, explicit-content declaration, Apple Podcasts categories, artwork and other details\n- Read and change the order of published episodes in the feed\n- Invite collaborators to a team or a single podcast, change their roles and remove them\n- Import an existing podcast from its RSS feed and check the import's progress\n- Get the dashboard upload page for a new episode, then open it to upload the recording in your browser\n- Delete an episode or a podcast and check the deletion's progress\n\nWho it is for: podcasters, producers and teams who already host on Listenbox.\n\nLimits: you need a Listenbox account. Your Listenbox permissions still apply, so a viewer cannot edit and only an owner can delete. Media files are not uploaded through the conversation: the upload page opens in your browser. YouTube channel synchronization runs in the Listenbox desktop app or CLI, not here. Deletions are permanent, so the assistant asks before running them.",
+        "longDescription": "Listenbox is audio and video podcast hosting: every show gets an RSS feed for podcast apps and a website with public episode pages. Connect your Listenbox account to manage your podcasts from a conversation.\n\nWhat you can do:\n- List your teams, podcasts and episodes, including each episode's publication and processing state\n- Create an audio or video podcast and edit its title, artist, description, website, language, explicit-content declaration, Apple Podcasts categories, artwork and other details\n- Read and change the order of published episodes in the feed\n- Invite collaborators to a team or a single podcast, change their roles and remove them\n- Import an existing podcast from its RSS feed and check the import's progress\n- Upload a recording of any size as a new episode: the assistant's own code sends the file to a pre-signed upload URL, with no browser\n- Delete an episode or a podcast and check the deletion's progress\n\nWho it is for: podcasters, producers and teams who already host on Listenbox.\n\nLimits: you need a Listenbox account. Your Listenbox permissions still apply, so a viewer cannot edit and only an owner can delete. Media files never pass through the conversation: uploading one needs an assistant that can run code on the computer holding the file. YouTube channel synchronization runs in the Listenbox desktop app or CLI, not here. Deletions are permanent, so the assistant asks before running them.",
         "developerName": "Listenbox",
         "category": "Productivity",
         "capabilities": [
@@ -26,7 +26,7 @@
           "Reorder episodes",
           "Manage collaborators",
           "Import RSS feeds",
-          "Open the episode upload page"
+          "Upload episode recordings"
         ],
         "websiteURL": "https://listenbox.app",
         "supportURL": "https://listenbox.app/help/",
@@ -35,7 +35,7 @@
         "defaultPrompt": [
           "List my Listenbox podcasts and their latest episodes",
           "Create a new video podcast called Weekly Demos",
-          "Give me the upload page for a new episode of my podcast"
+          "Upload interview.mp3 as a draft episode of my podcast"
         ],
         "brandColor": "#151514",
         "brandColorDark": "#FFFEFA",
@@ -76,10 +76,10 @@
               "expected_behavior": "Sets the artist, the clean explicit-content declaration and the single Religion & Spirituality › Christianity category pair, leaving every other field unchanged; the podcast's RSS feed shows them."
             },
             {
-              "description": "Hand off a recording upload to the browser",
-              "prompt": "I have a new episode recording. Where do I upload it to my Listenbox podcast?",
+              "description": "Upload a recording without a browser",
+              "prompt": "Upload my recording interview.mp3 to my Listenbox podcast as a draft episode.",
               "tools_triggered": "shows_list, episodes_upload_link",
-              "expected_behavior": "Returns the podcast's dashboard upload page link and asks the person to open it and choose the file there. No media is sent through the conversation."
+              "expected_behavior": "Returns a pre-signed upload URL with upload instructions; the assistant's own code sends the file to it in parts and completes it, creating a draft episode. No media is sent through the conversation."
             }
           ],
           "negative": [
@@ -101,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial release: manage Listenbox podcasts, episodes, episode order, collaborators and RSS imports, and open the dashboard upload page."
+        "release_notes": "Upload a recording of any size as a new episode with no browser: the assistant's own code sends the file to a pre-signed upload URL."
       }
     }
   }

@@ -26,8 +26,9 @@ To disconnect, open
 - Invite collaborators to a team or a podcast, change their roles and remove
   them
 - Import a podcast from its RSS feed and check the import's progress
-- Give you the dashboard upload page for a new episode; the recording uploads
-  in your browser, never through the conversation
+- Upload a recording of any size as a new episode: the agent's own code sends
+  the file to a pre-signed upload URL, with no browser and never through the
+  conversation
 - Delete an episode or a podcast, after you confirm, and check the deletion's
   progress
 
@@ -38,7 +39,7 @@ YouTube channel synchronization runs in the Listenbox desktop app or
 
 - List my Listenbox podcasts and their latest episodes
 - Create a new video podcast in Listenbox called Weekly Demos
-- Give me the upload page for a new episode of my podcast
+- Upload interview.mp3 as a draft episode of my podcast
 
 ## Links
 
