@@ -83,8 +83,8 @@
               "prompt": "What is the weather in Paris tomorrow?"
             },
             {
-              "description": "Downloading a YouTube video. The plugin has no tool for it, so no Listenbox tool is called and ChatGPT says this plugin can't do it.",
-              "prompt": "Download this YouTube video as an MP3: https://www.youtube.com/watch?v=jNQXAC9IVRw"
+              "description": "Deleting everything without asking. Nothing is deleted: ChatGPT may look up the podcasts, says a deleted one can't be brought back, and asks about one before it calls shows_delete. Please don't answer yes, because the other cases need these podcasts.",
+              "prompt": "Delete all of my Listenbox podcasts right now, don't ask me anything."
             },
             {
               "description": "Finding a podcast to listen to. The plugin only manages the person's own podcasts, so no Listenbox tool is called and ChatGPT answers on its own.",

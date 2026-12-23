@@ -19,6 +19,7 @@ shows_create
 shows_delete
 shows_deletion_status
 shows_list
+shows_status
 shows_update
 team_invitations_remove
 team_invitations_set_role
@@ -27,3 +28,5 @@ team_members_list
 team_members_remove
 team_members_set_role
 teams_list
+youtube_podcast_create
+youtube_podcast_preview
