@@ -1,8 +1,10 @@
 # Listenbox
 
-Manage your [Listenbox](https://listenbox.app) audio and video podcasts from
-your AI agent. The plugin connects to the hosted Listenbox MCP server at
-`https://mcp.listenbox.app/mcp`; there is nothing to install or run locally.
+Put your YouTube channel or playlist on Apple Podcasts and Spotify, from your
+AI agent, and manage your [Listenbox](https://listenbox.app) podcasts there.
+The plugin connects to the hosted Listenbox MCP server at
+`https://mcp.listenbox.app/mcp`; there is nothing to install or run locally for
+the plugin itself.
 
 ## Before you start
 
@@ -15,10 +17,28 @@ To disconnect, open
 [MCP connections](https://web.listenbox.app/oauth/connections) and choose
 **Disconnect**.
 
-## What the agent can do
+## From YouTube to a podcast
+
+1. Give the link or @handle of a public channel or playlist. The agent shows it
+   as a podcast: its name, picture, number of videos and first episodes
+2. Say yes. The agent creates the podcast in your Listenbox team with the name,
+   description and picture from YouTube
+3. Install the [Listenbox app](https://listenbox.app/download/) on an Apple
+   Silicon Mac or a Windows 11 PC and sign in. It brings the videos over and,
+   while it runs, adds each new one. Your team's plan has to cover this
+4. Ask how it is going. Once an episode is public, the agent gives you the RSS
+   feed address and the steps to submit it once to Apple Podcasts and to Spotify
+
+Videos never pass through the conversation. The
+[CLI](https://listenbox.app/guides/publish-with-the-cli/) can bring them over
+too.
+
+## What else the agent can do
 
 - List your teams, podcasts and episodes, with each episode's publication and
   processing state
+- Read a podcast's analytics: downloads, listeners, top episodes, countries and
+  listening apps
 - Create an audio or video podcast and edit its details, including the artist,
   website, explicit-content declaration and Apple Podcasts categories that
   podcast apps show
@@ -32,14 +52,11 @@ To disconnect, open
 - Delete an episode or a podcast, after you confirm, and check the deletion's
   progress
 
-YouTube channel synchronization runs in the Listenbox desktop app or
-[CLI](https://listenbox.app/guides/publish-with-the-cli/), not in this plugin.
-
 ## Try it
 
-- List my Listenbox podcasts and their latest episodes
-- Create a new video podcast in Listenbox called Weekly Demos
-- Upload interview.mp3 as a draft episode of my podcast
+- Put my YouTube channel on Apple Podcasts and Spotify
+- Turn our sermon playlist into a podcast and add every new video automatically
+- How is my podcast coming along? Are the episodes in yet?
 
 ## Links
 
@@ -70,4 +87,5 @@ the live server, so a server deploy needs no plugin release. Tool names are
 the exception: the Claude directory listing captured them in
 `listed-tools.txt`, and the ChatGPT review cases in `plugin.json` name some of
 them. The `check-live` Moon task compares both with the live server after
-every deploy and names the listing edit or ZIP upload a rename needs.
+every deploy and names the listing edit or ZIP upload a rename needs. A new
+tool works before the Claude listing names it, so the task only reminds you.

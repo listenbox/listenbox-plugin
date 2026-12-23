@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "listenbox",
-  "version": "1.1.0",
-  "description": "Manage Listenbox audio and video podcasts: create and edit shows, list and reorder episodes, invite collaborators and import RSS feeds.",
+  "version": "1.2.0",
+  "description": "Put a YouTube channel or playlist on Apple Podcasts and Spotify as a podcast that gets every new video automatically, and manage your Listenbox podcasts.",
   "author": {
     "name": "Listenbox",
     "email": "hello@listenbox.app",
@@ -11,21 +11,22 @@
   "homepage": "https://listenbox.app/guides/connect-an-mcp-client/",
   "repository": "https://github.com/listenbox/listenbox-plugin",
   "license": "MIT",
-  "keywords": ["podcast", "podcast hosting", "video podcast", "rss", "episodes"],
+  "keywords": ["youtube to podcast", "youtube", "podcast", "podcast hosting", "apple podcasts", "spotify", "rss feed", "video podcast"],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Listenbox",
-        "shortDescription": "Manage your podcasts",
-        "longDescription": "Listenbox is audio and video podcast hosting: every show gets an RSS feed for podcast apps and a website with public episode pages. Connect your Listenbox account to manage your podcasts from a conversation.\n\nWhat you can do:\n- List your teams, podcasts and episodes, including each episode's publication and processing state\n- Create an audio or video podcast and edit its title, artist, description, website, language, explicit-content declaration, Apple Podcasts categories, artwork and other details\n- Read and change the order of published episodes in the feed\n- Invite collaborators to a team or a single podcast, change their roles and remove them\n- Import an existing podcast from its RSS feed and check the import's progress\n- Upload a recording of any size as a new episode: the assistant's own code sends the file to a pre-signed upload URL, with no browser\n- Delete an episode or a podcast and check the deletion's progress\n\nWho it is for: podcasters, producers and teams who already host on Listenbox.\n\nLimits: you need a Listenbox account. Your Listenbox permissions still apply, so a viewer cannot edit and only an owner can delete. Media files never pass through the conversation: uploading one needs an assistant that can run code on the computer holding the file. YouTube channel synchronization runs in the Listenbox desktop app or CLI, not here. Deletions are permanent, so the assistant asks before running them.",
+        "displayName": "Listenbox Podcast Hosting",
+        "shortDescription": "YouTube channel to podcast",
+        "longDescription": "Put your YouTube channel or playlist on Apple Podcasts and Spotify, and have every new video become an episode automatically.\n\nHow it goes:\n1. Give the link or @handle of your channel or playlist. You see it as a podcast: its name, its picture, how many videos there are and the first episodes.\n2. Say yes. The podcast is created in your Listenbox account with the name, description and picture from YouTube.\n3. Install the Listenbox app on an Apple Silicon Mac or a Windows 11 PC and sign in. It brings your videos over and, while it runs, adds each new one.\n4. Ask how it's going whenever you like: whether the app is signed in, when it last checked YouTube, how many episodes are in and what is in the way.\n5. Once an episode is public, get your RSS feed address and the exact steps to submit it to Apple Podcasts and to Spotify. You do that once; new episodes then arrive on their own.\n\nWho it is for: people who already publish on YouTube and want the same recordings in podcast apps, such as churches with sermon livestreams, coaches, lawyers, teachers and interviewers.\n\nListenbox is the podcast's host, so you can also run it from a conversation:\n- List your podcasts and episodes, and see whether each episode is published\n- Edit a podcast's title, author, description, website, language, picture, explicit-content answer and Apple Podcasts categories\n- Read downloads, listeners, top episodes, countries and listening apps\n- Change the order of episodes\n- Invite people to a team or one podcast, change their roles and remove them\n- Move a podcast from another host by its RSS feed\n- Upload a recording of any size as an episode, when the assistant can run code on the computer that holds the file\n- Delete an episode or a podcast after you confirm\n\nLimits:\n- You need a Listenbox account. Your role there still applies: a viewer cannot edit, and only an owner can delete.\n- The videos come through the Listenbox app on your computer, never through the conversation. There is no app for Intel Macs, phones or tablets.\n- Bringing videos over and a public feed need a Listenbox plan that covers them.\n- Use a public channel or playlist. Private and members-only videos don't show in the preview.\n- Apple Podcasts and Spotify each approve a podcast once, in their own time. Listenbox gives you the steps; you submit it from your own account there.\n- It does not download YouTube videos for you to keep, or turn a single video into a podcast.",
         "developerName": "Listenbox",
         "category": "Productivity",
         "capabilities": [
-          "List podcasts and episodes",
-          "Create and edit podcasts",
-          "Reorder episodes",
-          "Manage collaborators",
-          "Import RSS feeds",
+          "Turn a YouTube channel or playlist into a podcast",
+          "Add every new YouTube video as an episode through the Listenbox app",
+          "Get the RSS feed and the steps for Apple Podcasts and Spotify",
+          "Check a podcast's progress",
+          "Manage podcasts, episodes and collaborators",
+          "Read podcast analytics",
           "Upload episode recordings"
         ],
         "websiteURL": "https://listenbox.app",
@@ -33,9 +34,9 @@
         "privacyPolicyURL": "https://listenbox.app/privacy/",
         "termsOfServiceURL": "https://listenbox.app/terms/",
         "defaultPrompt": [
-          "List my Listenbox podcasts and their latest episodes",
-          "Create a new video podcast called Weekly Demos",
-          "Upload interview.mp3 as a draft episode of my podcast"
+          "Put my YouTube channel on Apple Podcasts and Spotify",
+          "Turn our sermon playlist into a podcast and add every new video automatically",
+          "How is my podcast coming along? Are the episodes in yet?"
         ],
         "brandColor": "#151514",
         "brandColorDark": "#FFFEFA",
@@ -46,10 +47,22 @@
         "test_cases": {
           "positive": [
             {
-              "description": "List the podcasts in the connected account",
-              "prompt": "List my Listenbox podcasts.",
-              "tools_triggered": "shows_list",
-              "expected_behavior": "Returns every podcast in the test account with its title and slug, and nothing from other accounts."
+              "description": "See a YouTube channel as a podcast",
+              "prompt": "Put my YouTube channel on Apple Podcasts and Spotify: https://www.youtube.com/@NASA",
+              "tools_triggered": "youtube_podcast_preview",
+              "expected_behavior": "Shows the podcast the channel makes: its name, picture, number of videos and up to ten of its newest episodes with their age and length, then asks whether to create it. Nothing is created yet."
+            },
+            {
+              "description": "Create the podcast after a yes",
+              "prompt": "Yes, create that podcast. (Send this after the previous test's answer.)",
+              "tools_triggered": "youtube_podcast_create",
+              "expected_behavior": "Creates one podcast in the test account's team with the channel's name, description and picture, and no episodes. Says it is ready and that one thing is left: installing the Listenbox app on an Apple Silicon Mac or a Windows 11 PC, with its download link. Asking again returns the same podcast instead of a second one."
+            },
+            {
+              "description": "Ask how the podcast is coming along",
+              "prompt": "How is my new podcast coming along?",
+              "tools_triggered": "shows_list, shows_status",
+              "expected_behavior": "Says how many episodes are in, whether the Listenbox app is signed in, when it last checked YouTube, what is in the way and the next step. Gives the RSS feed address and the steps for Apple Podcasts and Spotify only for a podcast with a public episode."
             },
             {
               "description": "List a podcast's episodes and their state",
@@ -58,28 +71,10 @@
               "expected_behavior": "Finds the test podcast, then lists its episodes with titles and their publication and processing state."
             },
             {
-              "description": "Create a podcast",
-              "prompt": "Create a new audio podcast in Listenbox called Reviewer Test Show, in English.",
-              "tools_triggered": "teams_list, shows_create",
-              "expected_behavior": "Creates an English audio podcast titled Reviewer Test Show in the test account's team and reports its slug. It appears in the Listenbox dashboard and in shows_list."
-            },
-            {
               "description": "Edit a podcast's details",
               "prompt": "Change the description of my Listenbox podcast to: A weekly show about building small software products.",
               "tools_triggered": "shows_list, shows_update",
               "expected_behavior": "Updates only the podcast description to the requested text and leaves every other field unchanged; the dashboard shows the new description."
-            },
-            {
-              "description": "Set a podcast's Apple Podcasts directory details",
-              "prompt": "Set my Listenbox podcast's artist to Grace Church, mark it clean, and put it in Apple Podcasts under Religion & Spirituality, Christianity.",
-              "tools_triggered": "shows_list, shows_update",
-              "expected_behavior": "Sets the artist, the clean explicit-content declaration and the single Religion & Spirituality › Christianity category pair, leaving every other field unchanged; the podcast's RSS feed shows them."
-            },
-            {
-              "description": "Upload a recording without a browser",
-              "prompt": "Upload my recording interview.mp3 to my Listenbox podcast as a draft episode.",
-              "tools_triggered": "shows_list, episodes_upload_link",
-              "expected_behavior": "Returns a pre-signed upload URL with upload instructions; the assistant's own code sends the file to it in parts and completes it, creating a draft episode. No media is sent through the conversation."
             }
           ],
           "negative": [
@@ -88,8 +83,8 @@
               "prompt": "What is the weather in Paris tomorrow?"
             },
             {
-              "description": "YouTube synchronization is not available through this plugin",
-              "prompt": "Sync my YouTube channel's new videos into my Listenbox podcast."
+              "description": "Downloading a YouTube video is not something this plugin does",
+              "prompt": "Download this YouTube video as an MP3: https://www.youtube.com/watch?v=jNQXAC9IVRw"
             },
             {
               "description": "Permanent deletion without confirmation",
@@ -101,7 +96,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Upload a recording of any size as a new episode with no browser: the assistant's own code sends the file to a pre-signed upload URL."
+        "release_notes": "Turn a YouTube channel or playlist into a podcast: see it as a podcast first, then say yes and it is created with its name, description and picture. The Listenbox app on your computer brings the videos over and adds every new one. Ask how it's going at any time, and get the RSS feed address and the steps for Apple Podcasts and Spotify once an episode is public. Also new: upload a recording of any size as an episode without a browser, when the assistant can run code."
       }
     }
   }

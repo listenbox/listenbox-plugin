@@ -1,14 +1,14 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "listenbox",
-  "displayName": "Listenbox",
-  "version": "1.1.0",
-  "description": "Manage Listenbox audio and video podcasts: create and edit shows, list and reorder episodes, invite collaborators and import RSS feeds.",
+  "displayName": "Listenbox Podcast Hosting",
+  "version": "1.2.0",
+  "description": "Put a YouTube channel or playlist on Apple Podcasts and Spotify as a podcast that gets every new video automatically, and manage your Listenbox podcasts.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "List my Listenbox podcasts and their latest episodes",
-    "Create a new video podcast in Listenbox called Weekly Demos",
-    "Upload interview.mp3 as a draft episode of my podcast"
+    "Put my YouTube channel on Apple Podcasts and Spotify",
+    "Turn our sermon playlist into a podcast and add every new video automatically",
+    "How is my podcast coming along? Are the episodes in yet?"
   ],
   "author": {
     "name": "Listenbox",
@@ -17,5 +17,5 @@
   "homepage": "https://listenbox.app/guides/connect-an-mcp-client/",
   "repository": "https://github.com/listenbox/listenbox-plugin",
   "license": "MIT",
-  "keywords": ["podcast", "podcast-hosting", "video-podcast", "rss", "episodes"]
+  "keywords": ["youtube-to-podcast", "youtube", "podcast", "podcast-hosting", "apple-podcasts", "spotify", "rss-feed", "video-podcast"]
 }
