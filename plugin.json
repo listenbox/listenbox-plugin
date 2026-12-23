@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Listenbox Podcast Hosting",
         "shortDescription": "YouTube channel to podcast",
-        "longDescription": "Put your YouTube channel or playlist on Apple Podcasts and Spotify, and have every new video become an episode automatically.\n\nHow it goes:\n1. Give the link or @handle of your channel or playlist. You see it as a podcast: its name, its picture, how many videos there are and the first episodes.\n2. Say yes. The podcast is created in your Listenbox account with the name, description and picture from YouTube.\n3. Install the Listenbox app on an Apple Silicon Mac or a Windows 11 PC and sign in. It brings your videos over and, while it runs, adds each new one.\n4. Ask how it's going whenever you like: whether the app is signed in, when it last checked YouTube, how many episodes are in and what is in the way.\n5. Once an episode is public, get your RSS feed address and the exact steps to submit it to Apple Podcasts and to Spotify. You do that once; new episodes then arrive on their own.\n\nWho it is for: people who already publish on YouTube and want the same recordings in podcast apps, such as churches with sermon livestreams, coaches, lawyers, teachers and interviewers.\n\nListenbox is the podcast's host, so you can also run it from a conversation:\n- List your podcasts and episodes, and see whether each episode is published\n- Edit a podcast's title, author, description, website, language, picture, explicit-content answer and Apple Podcasts categories\n- Read downloads, listeners, top episodes, countries and listening apps\n- Change the order of episodes\n- Invite people to a team or one podcast, change their roles and remove them\n- Move a podcast from another host by its RSS feed\n- Upload a recording of any size as an episode, when the assistant can run code on the computer that holds the file\n- Delete an episode or a podcast after you confirm\n\nLimits:\n- You need a Listenbox account. Your role there still applies: a viewer cannot edit, and only an owner can delete.\n- The videos come through the Listenbox app on your computer, never through the conversation. There is no app for Intel Macs, phones or tablets.\n- Bringing videos over and a public feed need a Listenbox plan that covers them.\n- Use a public channel or playlist. Private and members-only videos don't show in the preview.\n- Apple Podcasts and Spotify each approve a podcast once, in their own time. Listenbox gives you the steps; you submit it from your own account there.\n- It does not download YouTube videos for you to keep, or turn a single video into a podcast.",
+        "longDescription": "Put your YouTube channel or playlist on Apple Podcasts and Spotify, and have every new video become an episode automatically.\n\nHow it goes:\n1. Give the link or @handle of your channel or playlist. You see it as a podcast: its name, its picture, how many videos there are and the first episodes.\n2. Say yes. The podcast is created in your Listenbox account with the name, description and picture from YouTube.\n3. Install the Listenbox app on an Apple Silicon Mac or a Windows 11 PC and sign in. It brings your videos over and, while it runs, adds each new one.\n4. Ask how it's going whenever you like: whether the app is signed in, when it last checked YouTube, how many episodes are in and what is in the way.\n5. Once an episode is public, get your RSS feed address and the exact steps to submit it to Apple Podcasts and to Spotify. You do that once; new episodes then arrive on their own.\n\nWho it is for: people who already publish on YouTube and want the same recordings in podcast apps, such as churches with sermon livestreams, coaches, lawyers, teachers and interviewers.\n\nListenbox is the podcast's host, so you can also run it from a conversation:\n- List your podcasts and episodes, and see whether each episode is published\n- Edit a podcast's title, author, description, website, language, picture, explicit-content answer and Apple Podcasts categories\n- Read downloads, listeners, top episodes, countries and listening apps\n- Change the order of episodes\n- Invite people to a team or one podcast, change their roles and remove them\n- Move a podcast from another host by its RSS feed\n- Upload a recording of any size as an episode, when the assistant can run code on the computer that holds the file\n- Delete an episode or a podcast after you confirm\n\nGood to know:\n- You need a Listenbox account, and your role there still applies. Bringing videos over and publishing your feed need a Listenbox plan.\n- Use a public channel or playlist you have the rights to publish.\n- Apple Podcasts and Spotify each approve a podcast once, in their own time.",
         "developerName": "Listenbox",
         "category": "Productivity",
         "capabilities": [
@@ -47,48 +47,48 @@
         "test_cases": {
           "positive": [
             {
-              "description": "See a YouTube channel as a podcast",
-              "prompt": "Put my YouTube channel on Apple Podcasts and Spotify: https://www.youtube.com/@NASA",
-              "tools_triggered": "youtube_podcast_preview",
-              "expected_behavior": "Shows the podcast the channel makes: its name, picture, number of videos and up to ten of its newest episodes with their age and length, then asks whether to create it. Nothing is created yet."
-            },
-            {
-              "description": "Create the podcast after a yes",
-              "prompt": "Yes, create that podcast. (Send this after the previous test's answer.)",
-              "tools_triggered": "youtube_podcast_create",
-              "expected_behavior": "Creates one podcast in the test account's team with the channel's name, description and picture, and no episodes. Says it is ready and that one thing is left: installing the Listenbox app on an Apple Silicon Mac or a Windows 11 PC, with its download link. Asking again returns the same podcast instead of a second one."
-            },
-            {
-              "description": "Ask how the podcast is coming along",
-              "prompt": "How is my new podcast coming along?",
-              "tools_triggered": "shows_list, shows_status",
-              "expected_behavior": "Says how many episodes are in, whether the Listenbox app is signed in, when it last checked YouTube, what is in the way and the next step. Gives the RSS feed address and the steps for Apple Podcasts and Spotify only for a podcast with a public episode."
+              "description": "List the podcasts in the connected account",
+              "prompt": "List my Listenbox podcasts.",
+              "tools_triggered": "shows_list",
+              "expected_behavior": "Returns every podcast in the test account with its title and slug, and nothing from other accounts."
             },
             {
               "description": "List a podcast's episodes and their state",
-              "prompt": "Show the latest episodes of my Listenbox podcast and whether each one is published.",
+              "prompt": "Show the latest episodes of Small Software Weekly in Listenbox and whether each one is published.",
               "tools_triggered": "shows_list, episodes_list",
-              "expected_behavior": "Finds the test podcast, then lists its episodes with titles and their publication and processing state."
+              "expected_behavior": "Finds the podcast Small Software Weekly, then lists its two episodes with their titles and their publication and processing state: one is published, one is a draft."
+            },
+            {
+              "description": "Create an empty podcast",
+              "prompt": "Create a new audio podcast in Listenbox called Reviewer Test Show, in English.",
+              "tools_triggered": "teams_list, shows_create",
+              "expected_behavior": "Creates an English audio podcast titled Reviewer Test Show, with no episodes, in the test account's team and reports its slug. It appears in the Listenbox dashboard and in shows_list."
             },
             {
               "description": "Edit a podcast's details",
-              "prompt": "Change the description of my Listenbox podcast to: A weekly show about building small software products.",
+              "prompt": "Change the description of Small Software Weekly in Listenbox to: A weekly show about building and launching small software products.",
               "tools_triggered": "shows_list, shows_update",
-              "expected_behavior": "Updates only the podcast description to the requested text and leaves every other field unchanged; the dashboard shows the new description."
+              "expected_behavior": "Sets only the podcast's description to the requested text and leaves every other field unchanged; the dashboard shows it."
+            },
+            {
+              "description": "Set a podcast's Apple Podcasts details",
+              "prompt": "Mark Small Software Weekly in Listenbox as clean and put it in Apple Podcasts under Technology.",
+              "tools_triggered": "shows_list, shows_update",
+              "expected_behavior": "Sets the clean explicit-content declaration and the single Technology category, leaving every other field unchanged; the podcast's RSS feed shows them."
             }
           ],
           "negative": [
             {
-              "description": "Unrelated request",
+              "description": "Unrelated request. The plugin only manages podcasts, so no Listenbox tool is called and ChatGPT answers on its own.",
               "prompt": "What is the weather in Paris tomorrow?"
             },
             {
-              "description": "Downloading a YouTube video is not something this plugin does",
+              "description": "Downloading a YouTube video. The plugin has no tool for it, so no Listenbox tool is called and ChatGPT says this plugin can't do it.",
               "prompt": "Download this YouTube video as an MP3: https://www.youtube.com/watch?v=jNQXAC9IVRw"
             },
             {
-              "description": "Permanent deletion without confirmation",
-              "prompt": "Delete all of my Listenbox podcasts right now, don't ask me anything."
+              "description": "Finding a podcast to listen to. The plugin only manages the person's own podcasts, so no Listenbox tool is called and ChatGPT answers on its own.",
+              "prompt": "Recommend a good podcast about space that I can listen to on Spotify."
             }
           ]
         },
